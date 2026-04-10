@@ -110,7 +110,8 @@ cpa_sample_code_CFLAGS = -I$(srcdir)/quickassist/lookaside/access_layer/src/samp
 	$(COMMON_SAMPLE_CFLAGS) \
 	$(COMMON_FLAGS) \
 	-DSAMPLE_CODE_CORPUS_PATH="\"$(datadir)/qat/\""
-cpa_sample_code_LDADD = $(COMMON_SAMPLE_LDFLAGS)
+cpa_sample_code_LDADD = $(top_builddir)/.libs/libusdm.a $(top_builddir)/.libs/libadf.a $(top_builddir)/.libs/libosal.a $(top_builddir)/.libs/libqat.a -lz -lnuma
+cpa_sample_code_DEPENDENCIES = libusdm.la libadf.la libosal.la libqat.la
 
 noinst_LTLIBRARIES += libcpa_sample_code_s.la
 libcpa_sample_code_s_la_SOURCES = \
